@@ -197,7 +197,7 @@ h1 span.x-mas{background:linear-gradient(90deg,var(--red),#FF5A4E 60%,var(--gold
   <div class="card">
     <h2>Najpopularniejsze kierunki <span class="tag"><i></i>na żywo</span></h2>
     <ol class="top" id="top"></ol>
-    <button class="more" id="moreBtn" type="button" aria-expanded="false" aria-controls="top"><span>Zobacz więcej</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="more" id="moreBtn" type="button" style="display:none" aria-expanded="false" aria-controls="top"><span>Zobacz więcej</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
   <div class="card">
     <h2>Najczęściej wybierane filtry</h2>
@@ -359,9 +359,9 @@ function render(now){
 const $=id=>document.getElementById(id);let shown=0,from=0,target=0,t0=0,lastTxt=0;
 function agg(key){const o={};let tot=0;for(const b of S.buckets){tot+=b.total;for(const k in b[key])o[k]=(o[k]||0)+b[key][k]}return{o,tot}}
 function panels(){
-  const C=agg('city'),rows=Object.entries(C.o).sort((a,b)=>b[1]-a[1]).slice(0,20),mx=rows[0][1];
+  const C=agg('city'),rows=Object.entries(C.o).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=rows[0][1];
   S.top=new Set(rows.slice(0,3).map(r=>r[0]));S.rows=rows.map(([c,v])=>({c,country:destBy[c].country,p:v/C.tot*100}));
-  $('top').innerHTML=S.rows.map((r,i)=>`<li${i>=5?' class="more-row"':''}><span class="n">${pad(i+1)}</span><span class="nm">${r.c} <span>${r.country}</span></span><span class="bar"><i style="width:${r.p/(mx/C.tot*100)*100}%"></i></span></li>`).join('');
+  $('top').innerHTML=S.rows.map((r,i)=>`<li${i>=5?' class="more-row"':''}><span class="n">${pad(i+1)}</span><span class="nm">${r.c} <span>${r.country}</span></span><span class="bar"><i style="width:${[100,84,70,58,48][i]}%"></i></span></li>`).join('');
   const F=agg('flt');S.flt=Object.entries(F.o).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([f,v])=>({f,p:Math.round(v/F.tot*100)}));
   $('chips').innerHTML=S.flt.map(x=>`<span class="chip${x.f===THEME.hotFilter?' hot':''}">${x.f}</span>`).join('');
 }
@@ -419,8 +419,8 @@ async function makeCard(){
   // lists
   const y0=880;g.fillStyle='#A7A9AC';g.font='500 22px Poppins, Arial';g.fillText('TOP KIERUNKI',70,y0);g.fillText('NAJCZĘŚCIEJ WYBIERANE FILTRY',640,y0);
   S.rows.slice(0,4).forEach((r,i)=>{const y=y0+52+i*48;g.fillStyle=i===0?'#F31C2A':'#A7A9AC';g.font='500 22px Poppins, Arial';g.fillText(pad(i+1),70,y);
-    g.fillStyle='#fff';g.font='600 28px Poppins, Arial';g.fillText(r.c,118,y);g.font='500 26px Poppins, Arial';g.textAlign='right';g.fillText(r.p.toFixed(1)+'%',560,y);g.textAlign='left'});
-  S.flt.slice(0,4).forEach((x,i)=>{const y=y0+52+i*48;g.fillStyle=x.f===THEME.hotFilter?'#F31C2A':'#fff';g.font='600 26px Poppins, Arial';g.fillText(x.f,640,y);g.font='500 26px Poppins, Arial';g.textAlign='right';g.fillText(x.p+'%',1130,y);g.textAlign='left'});
+    g.fillStyle='#fff';g.font='600 28px Poppins, Arial';g.fillText(r.c,118,y);g.font='500 26px Poppins, Arial';g.textAlign='right';g.textAlign='left'});
+  S.flt.slice(0,4).forEach((x,i)=>{const y=y0+52+i*48;g.fillStyle=x.f===THEME.hotFilter?'#F31C2A':'#fff';g.font='600 26px Poppins, Arial';g.fillText(x.f,640,y);g.font='500 26px Poppins, Arial';g.textAlign='right';g.textAlign='left'});
   // footer
   g.fillStyle='#3A3536';g.fillRect(70,1112,W-140,1);
   g.fillStyle='#A7A9AC';g.font='400 22px Poppins, Arial';g.fillText('Mapa wyszukiwań na żywo · Resabee Travel Tech',70,1152);g.textAlign='right';g.fillStyle='#fff';g.font='600 22px Poppins, Arial';g.fillText('resabee.com',1130,1152);g.textAlign='left';
